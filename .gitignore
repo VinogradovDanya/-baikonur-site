@@ -1,0 +1,17 @@
+# Working files — не публиковать в открытый репозиторий
+_cloud_design/
+_pdf_extracted/
+_design_index.html
+
+# Исходники (большие, не нужны для сайта)
+*.pdf
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/

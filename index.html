@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Байконур · Пуск «Прогресс МС-35» · 7—10 сентября 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0B0F;
+    --bg-2: #11131A;
+    --surface: #161922;
+    --surface-2: #1D2130;
+    --line: rgba(242, 239, 230, 0.08);
+    --line-strong: rgba(242, 239, 230, 0.16);
+    --ink: #F2EFE6;
+    --ink-dim: rgba(242, 239, 230, 0.62);
+    --ink-faint: rgba(242, 239, 230, 0.38);
+    --flame: oklch(0.72 0.18 45);
+    --flame-soft: oklch(0.72 0.18 45 / 0.14);
+    --flame-deep: oklch(0.55 0.16 38);
+    --steel: #6B7080;
+    --max: 1320px;
+    --pad: clamp(20px, 4vw, 56px);
+    --display: 'Unbounded', system-ui, sans-serif;
+    --body: 'Manrope', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80vw 60vh at 80% -10%, oklch(0.55 0.16 38 / 0.18), transparent 60%),
+      radial-gradient(ellipse 70vw 50vh at -10% 30%, oklch(0.45 0.10 250 / 0.18), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(242,239,230,0.55), transparent 60%),
+      radial-gradient(1px 1px at 28% 72%, rgba(242,239,230,0.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 53% 36%, rgba(242,239,230,0.7), transparent 60%),
+      radial-gradient(1px 1px at 71% 84%, rgba(242,239,230,0.4), transparent 60%),
+      radial-gradient(1px 1px at 88% 22%, rgba(242,239,230,0.5), transparent 60%),
+      radial-gradient(1px 1px at 42% 12%, rgba(242,239,230,0.3), transparent 60%),
+      radial-gradient(1.5px 1.5px at 8% 88%, rgba(242,239,230,0.55), transparent 60%),
+      radial-gradient(1px 1px at 62% 64%, rgba(242,239,230,0.3), transparent 60%);
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+  }
+  main, header, footer { position: relative; z-index: 1; }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img, svg { display: block; max-width: 100%; }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* ===== Type ===== */
+  .display {
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .mono {
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--ink-dim);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--flame);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: currentColor;
+  }
+  h2.section-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p.lead {
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.55;
+    color: var(--ink-dim);
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    transition: transform .15s ease, background .2s, color .2s, border-color .2s;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--flame);
+    color: #0a0500;
+  }
+  .btn-primary:hover { background: oklch(0.78 0.18 45); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+  }
+  .btn-ghost:hover { border-color: var(--ink); background: rgba(242,239,230,0.04); }
+  .btn .arr { transition: transform .2s; }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  /* ===== Header ===== */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    background: rgba(10, 11, 15, 0.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 68px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    display: grid; place-items: center;
+    border: 1px solid var(--flame);
+    border-radius: 50%;
+    color: var(--flame);
+  }
+  .logo-mark::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--flame);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--flame);
+  }
+  .logo-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    color: var(--ink-dim);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { display: flex; align-items: center; gap: 12px; }
+  .nav .btn { padding: 10px 18px; font-size: 13px; }
+  .menu-btn { display: none; }
+
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .logo-date { display: none; }
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding-top: clamp(48px, 8vw, 96px);
+    padding-bottom: clamp(64px, 10vw, 120px);
+    position: relative;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-bottom: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .hero-meta .dot { color: var(--flame); }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(48px, 9.5vw, 156px);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    margin-bottom: 32px;
+  }
+  .hero h1 .accent { color: var(--flame); font-style: italic; font-weight: 300; }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-dim);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-top: 56px;
+  }
+  .hero-copy { font-size: 17px; line-height: 1.55; color: var(--ink-dim); max-width: 52ch; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .hero-stat { background: var(--bg); padding: 22px; }
+  .hero-stat .num {
+    font-family: var(--display);
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .hero-stat .lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-top: 8px;
+  }
+
+  .hero-img {
+    margin-top: 56px;
+    position: relative;
+  }
+  .hero-img img.slot {
+    width: 100%;
+    height: clamp(280px, 50vw, 560px);
+    border-radius: 8px;
+  }
+  .hero-img-caption {
+    position: absolute;
+    bottom: 16px; left: 16px; right: 16px;
+    display: flex;
+    justify-content: space-between;
+    color: rgba(242,239,230,0.85);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    pointer-events: none;
+    mix-blend-mode: difference;
+  }
+
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .hero-stat { padding: 18px; }
+    .hero-stat .num { font-size: 32px; }
+  }
+
+  /* ===== Section base ===== */
+  section.block {
+    padding: clamp(72px, 10vw, 140px) 0;
+    border-top: 1px solid var(--line);
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 48px;
+    margin-bottom: clamp(40px, 6vw, 80px);
+    align-items: start;
+  }
+  .section-head .label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--flame);
+    padding-top: 12px;
+    position: relative;
+  }
+  .section-head .label::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 48px; height: 1px;
+    background: var(--flame);
+  }
+  @media (max-width: 880px) {
+    .section-head { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  /* ===== About ===== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .about-grid p { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.65; color: var(--ink-dim); }
+  .about-grid p + p { margin-top: 18px; }
+  .about-marker {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 32px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .chip .pip { width: 6px; height: 6px; border-radius: 50%; background: var(--flame); }
+  @media (max-width: 880px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Days overview ===== */
+  .days {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .day-card {
+    background: var(--bg);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 280px;
+    transition: background .2s;
+  }
+  .day-card:hover { background: var(--bg-2); }
+  .day-num {
+    font-family: var(--display);
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--flame);
+  }
+  .day-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .day-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-top: auto;
+  }
+  .day-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+  }
+  @media (max-width: 1080px) {
+    .days { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .days { grid-template-columns: 1fr; }
+    .day-card { min-height: auto; padding: 24px; }
+    .day-num { font-size: 48px; }
+  }
+
+  /* ===== Day details ===== */
+  .day-detail {
+    padding: clamp(72px, 9vw, 120px) 0;
+    border-top: 1px solid var(--line);
+  }
+  .day-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: start;
+  }
+  .day-detail.flip .day-detail-grid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .day-detail.flip .day-text { order: 2; }
+  .day-detail.flip .day-visual { order: 1; }
+
+  .day-text .big-num {
+    font-family: var(--display);
+    font-size: clamp(80px, 14vw, 200px);
+    line-height: 0.85;
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+  }
+  .day-text .big-num span { color: var(--flame); font-style: italic; }
+  .day-text h3 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    text-wrap: balance;
+  }
+  .day-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+  }
+
+  .timeline {
+    list-style: none;
+    margin-top: 32px;
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    padding: 14px 0;
+    border-top: 1px dashed var(--line);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .timeline li:last-child { border-bottom: 1px dashed var(--line); }
+  .timeline .time {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--flame);
+    padding-top: 2px;
+  }
+  .timeline .what { color: var(--ink); }
+  .timeline .sub {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-dim);
+    margin-top: 4px;
+  }
+
+  .highlight {
+    margin-top: 32px;
+    padding: 24px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: linear-gradient(180deg, var(--flame-soft), transparent);
+  }
+  .highlight .lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--flame);
+    margin-bottom: 10px;
+  }
+  .highlight p { color: var(--ink); font-size: 15px; line-height: 1.55; }
+
+  .day-visual {
+    position: sticky;
+    top: 96px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .day-visual img.slot {
+    width: 100%;
+    border-radius: 8px;
+    aspect-ratio: 4/5;
+  }
+  .day-visual.wide img.slot { aspect-ratio: 3/4; }
+  .day-visual-meta {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 880px) {
+    .day-detail-grid, .day-detail.flip .day-detail-grid { grid-template-columns: 1fr; }
+    .day-detail.flip .day-text { order: 2; }
+    .day-detail.flip .day-visual { order: 1; }
+    .day-visual { position: static; }
+    .timeline li { grid-template-columns: 100px 1fr; gap: 14px; font-size: 14px; }
+  }
+
+  /* ===== CTA strip ===== */
+  .cta-strip {
+    padding: clamp(56px, 8vw, 100px) 0;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, transparent, oklch(0.55 0.16 38 / 0.08));
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50vw 30vh at 70% 50%, oklch(0.72 0.18 45 / 0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-strip .row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cta-strip h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    max-width: 22ch;
+  }
+  .cta-strip h3 em { color: var(--flame); font-style: italic; font-weight: 300; }
+  .cta-strip .btn { padding: 20px 36px; font-size: 16px; }
+
+  /* ===== Hotel ===== */
+  .hotel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .hotel-image img.slot {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 8px;
+  }
+  .hotel-info h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+  }
+  .hotel-info .where {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 24px;
+  }
+  .hotel-features {
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .hotel-features li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .hotel-features li::before {
+    content: '+';
+    color: var(--flame);
+    font-family: var(--mono);
+    font-size: 16px;
+  }
+  @media (max-width: 880px) {
+    .hotel-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Included ===== */
+  .included {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .inc-item {
+    background: var(--bg);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 180px;
+  }
+  .inc-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--flame);
+    letter-spacing: 0.14em;
+  }
+  .inc-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .not-included {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    align-items: baseline;
+  }
+  .not-included .lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .not-included .items {
+    color: var(--ink-dim);
+    font-size: 15px;
+  }
+  .not-included .items b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 1080px) {
+    .included { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .included { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Pricing ===== */
+  .pricing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .price-card {
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: clamp(28px, 3vw, 40px);
+    background: linear-gradient(180deg, var(--surface), transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .price-card.featured {
+    border-color: var(--flame);
+    background: linear-gradient(180deg, var(--flame-soft), var(--surface));
+  }
+  .price-card .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--flame);
+  }
+  .price-card .opt {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(24px, 2.6vw, 32px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .price-card .price {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(48px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .price-card .price small {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-left: 8px;
+  }
+  .price-card ul {
+    list-style: none;
+    margin-top: 8px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .price-card ul li {
+    font-size: 14px;
+    color: var(--ink-dim);
+    padding-left: 20px;
+    position: relative;
+  }
+  .price-card ul li::before {
+    content: '·';
+    position: absolute; left: 8px;
+    color: var(--flame);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .price-card .btn { margin-top: auto; align-self: flex-start; }
+
+  .price-extra {
+    margin-top: 24px;
+    padding: 24px 28px;
+    border-radius: 8px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .price-extra .left {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .price-extra .lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--flame);
+  }
+  .price-extra .opt {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .price-extra .amount {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  @media (max-width: 720px) {
+    .pricing { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Conditions ===== */
+  .conditions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .cond {
+    border-top: 2px solid var(--flame);
+    padding-top: 18px;
+    padding-right: 8px;
+  }
+  .cond .n {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--flame);
+    margin-bottom: 12px;
+  }
+  .cond p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  @media (max-width: 880px) {
+    .conditions { grid-template-columns: 1fr; gap: 8px; }
+    .cond { padding: 14px 0; border-top-width: 1px; }
+  }
+
+  /* ===== Form ===== */
+  .form-section {
+    padding: clamp(80px, 12vw, 160px) 0;
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse 70vw 50vh at 50% 0%, oklch(0.55 0.16 38 / 0.18), transparent 70%);
+  }
+  .form-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .form-wrap h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    text-wrap: balance;
+  }
+  .form-wrap h2 em { color: var(--flame); font-style: italic; font-weight: 300; }
+  .form-wrap p.sub {
+    font-size: 17px;
+    color: var(--ink-dim);
+    margin-bottom: 48px;
+    max-width: 52ch;
+    margin-left: auto; margin-right: auto;
+    text-wrap: pretty;
+  }
+  form.signup {
+    display: grid;
+    gap: 16px;
+    text-align: left;
+  }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .field label .req { color: var(--flame); margin-left: 4px; }
+  .field input, .field textarea {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 18px 20px;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.4;
+    transition: border-color .15s, background .15s;
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--flame);
+    background: var(--surface-2);
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--ink-faint); }
+  .field textarea { min-height: 100px; resize: vertical; }
+  .field .err {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--flame);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: none;
+  }
+  .field.invalid input, .field.invalid textarea { border-color: var(--flame); }
+  .field.invalid .err { display: block; }
+  .opt-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .opt-card {
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color .15s, background .15s;
+    font-family: var(--body);
+    font-size: 15px;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--ink);
+  }
+  .opt-card:hover { border-color: var(--ink-dim); }
+  .opt-card input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt-card .bullet {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+  }
+  .opt-card .body { display: flex; flex-direction: column; gap: 4px; }
+  .opt-card .opt-title { font-weight: 600; font-size: 15px; }
+  .opt-card .opt-price { font-family: var(--mono); font-size: 12px; color: var(--ink-dim); letter-spacing: 0.08em; }
+  .opt-card.selected { border-color: var(--flame); background: var(--flame-soft); }
+  .opt-card.selected .bullet { border-color: var(--flame); }
+  .opt-card.selected .bullet::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--flame);
+    border-radius: 50%;
+  }
+  .form-submit { margin-top: 12px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .form-submit .btn { padding: 20px 40px; font-size: 16px; }
+  .form-submit .privacy {
+    font-size: 12px;
+    color: var(--ink-faint);
+    max-width: 380px;
+    line-height: 1.5;
+  }
+  .form-success {
+    display: none;
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid var(--flame);
+    background: var(--flame-soft);
+    text-align: center;
+  }
+  .form-success.show { display: block; }
+  .form-success h3 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  .form-success p { color: var(--ink); }
+  .manager {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 28px;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  .manager-photo {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    display: grid; place-items: center;
+    font-family: var(--display);
+    font-size: 18px;
+    color: var(--flame);
+  }
+  .manager .role {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+  .manager .name { font-weight: 600; font-size: 16px; }
+  .manager .contacts { display: flex; gap: 16px; font-family: var(--mono); font-size: 13px; color: var(--ink); }
+  .manager .contacts a { color: var(--flame); }
+
+  @media (max-width: 560px) {
+    .opt-row { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Footer ===== */
+  footer.site {
+    padding: 56px 0 32px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  .foot-grid h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 16px;
+  }
+  .foot-grid a { display: block; color: var(--ink-dim); padding: 4px 0; }
+  .foot-grid a:hover { color: var(--ink); }
+  .foot-grid .brand .display {
+    font-family: var(--display);
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .foot-grid .brand p { max-width: 38ch; line-height: 1.5; }
+  .foot-bottom {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding-top: 24px; border-top: 1px solid var(--line);
+  }
+  @media (max-width: 880px) {
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ===== Placeholder img.slot tweaks ===== */
+  img.slot {
+    background:
+      repeating-linear-gradient(135deg,
+        var(--surface) 0,
+        var(--surface) 12px,
+        var(--surface-2) 12px,
+        var(--surface-2) 24px);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    position: relative;
+    display: block;
+  }
+
+  
+  
+  /* === Hotel gallery === */
+  .hotel-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .hotel-gallery img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+
+  /* === IMG slot — реальные картинки === */
+  img.slot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  /* Hero: img-slot имеет фиксированную высоту, нужна явная высота */
+  .hero-img img.slot { height: clamp(280px, 50vw, 560px); }
+
+  /* ===== Anchor offset ===== */
+  section[id] { scroll-margin-top: 80px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark"></span>
+      <span>БАЙКОНУР · 26</span>
+      <span class="logo-date">7—10 СЕНТЯБРЯ</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">О программе</a>
+      <a href="#days">Маршрут</a>
+      <a href="#hotel">Проживание</a>
+      <a href="#price">Стоимость</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#signup" class="btn btn-primary">Записаться <span class="arr">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-meta">
+        <span>T-минус 119 дней</span>
+        <span class="dot">●</span>
+        <span>Космодром Байконур</span>
+        <span class="dot">●</span>
+        <span>Прогресс МС-35</span>
+        <span class="dot">●</span>
+        <span>Физтех-Союз</span>
+      </div>
+      <h1>
+        Туда, где<br>
+        <em>начинается</em><br>
+        <span class="accent">космос</span>
+      </h1>
+      <div class="hero-grid">
+        <div>
+          <p class="hero-copy">
+            Четыре дня на Байконуре — от первой ступени Гагаринского старта до момента, когда «Прогресс МС-35» оторвётся от земли. Поездка с выпускниками МФТИ, партнёрами Физтех-Союза и людьми, которым близки технологии, наука и масштабные идеи.
+          </p>
+          <div class="hero-ctas">
+            <a href="#signup" class="btn btn-primary">Забронировать место <span class="arr">→</span></a>
+            <a href="#days" class="btn btn-ghost">Смотреть программу</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">4</div>
+            <div class="lbl">дня программы</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">11</div>
+            <div class="lbl">объектов космодрома</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">1</div>
+            <div class="lbl">пуск ракеты</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">380<small style="font-family:var(--mono);font-size:14px;letter-spacing:.05em;color:var(--ink-dim)"> 000 ₽</small></div>
+            <div class="lbl">от · 2-местный номер</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-img">
+        <img class="slot" id="hero-launch" src="images/hero-launch.jpg" alt="Пуск ракеты «Союз» с космодрома Байконур" loading="lazy">
+        <div class="hero-img-caption">
+          <span>01 / Гагаринский старт</span>
+          <span>51°37′ с. ш. · 45°55′ в. д.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">О программе</div>
+        <h2 class="section-title">Байконур — место, где<br><em style="color:var(--flame);font-style:italic;font-weight:300">космос становится реальностью</em></h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>Байконур — это не просто город и не просто космодром. Это точка, откуда началась космическая эра: здесь стартовал первый спутник Земли, отсюда Юрий Гагарин отправился в первый полёт человека в космос, здесь до сих пор продолжается большая космическая история.</p>
+          <p>Эта поездка с Физтех-Союзом — возможность увидеть уникальный космодром изнутри в компании выпускников МФТИ и партнёров Физтех-Союза. Не только путешествие к запуску ракеты, но и пространство для общения, новых знакомств и поиска единомышленников.</p>
+          <div class="about-marker">
+            <span class="chip"><span class="pip"></span>Запуск изнутри</span>
+            <span class="chip"><span class="pip"></span>Творческая встреча с космонавтом</span>
+            <span class="chip"><span class="pip"></span>Допуски от Роскосмоса</span>
+            <span class="chip"><span class="pip"></span>Сопровождение 24/7</span>
+          </div>
+        </div>
+        <div>
+          <img class="slot" id="about-cosmo" src="images/about-cosmo.jpg" alt="Экскурсия по объектам космодрома Байконур" loading="lazy" style="aspect-ratio:4/3;border-radius:8px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DAYS OVERVIEW ===== -->
+  <section class="block" id="days">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Маршрут · 4 дня</div>
+        <h2 class="section-title">Что нас ждёт</h2>
+      </div>
+      <div class="days">
+        <a href="#day-1" class="day-card">
+          <div class="day-date">07 СЕН · ПН</div>
+          <div class="day-num">01</div>
+          <div class="day-title">Прилёт<br>и встреча с космонавтом</div>
+          <div class="day-desc">Перелёт Москва — Байконур, заселение, брифинг по безопасности, ужин в компании с космонавтом.</div>
+        </a>
+        <a href="#day-2" class="day-card">
+          <div class="day-date">08 СЕН · ВТ</div>
+          <div class="day-num">02</div>
+          <div class="day-title">Большая экскурсия<br>по космодрому</div>
+          <div class="day-desc">Площадка 31, МИК, музей космодрома, «Буран», Гагаринский старт, объекты «Энергия — Буран».</div>
+        </a>
+        <a href="#day-3" class="day-card">
+          <div class="day-date">09 СЕН · СР</div>
+          <div class="day-num">03</div>
+          <div class="day-title">Пусковой<br>день</div>
+          <div class="day-desc">Город Байконур, Аллея космонавтов, наблюдательный пункт и пуск «Прогресс МС-35».</div>
+        </a>
+        <a href="#day-4" class="day-card">
+          <div class="day-date">10 СЕН · ЧТ</div>
+          <div class="day-num">04</div>
+          <div class="day-title">Возвращение<br>в Москву</div>
+          <div class="day-desc">Завтрак, выезд из гостиницы, аэропорт «Крайний», прямой рейс в Москву.</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DAY 1 ===== -->
+  <section class="day-detail" id="day-1">
+    <div class="wrap">
+      <div class="day-detail-grid">
+        <div class="day-text">
+          <div class="day-meta">07.09.2026 · Понедельник</div>
+          <div class="big-num"><span>01</span></div>
+          <h3>Прилёт<br>на Байконур</h3>
+          <p style="color:var(--ink-dim);max-width:46ch">Чартерный рейс Москва — Байконур — Москва. Если летите самостоятельно, добираемся через Кызылорду (Астана / Алматы), оттуда — наш трансфер.</p>
+
+          <ul class="timeline">
+            <li><span class="time">07:00</span><span class="what">Прибытие в аэропорт Внуково</span></li>
+            <li><span class="time">07:00 — 08:20</span><span class="what">Регистрация на чартерный спецрейс</span></li>
+            <li><span class="time">09:00 — 12:00</span><span class="what">Вылет прямым рейсом<span class="sub">по московскому времени</span></span></li>
+            <li><span class="time">14:00 — 14:30</span><span class="what">Прилёт в аэропорт «Крайний»<span class="sub">по местному времени</span></span></li>
+            <li><span class="time">14:30 — 16:00</span><span class="what">Контроль и получение багажа</span></li>
+            <li><span class="time">16:00 — 17:00</span><span class="what">Трансфер и заселение в гостиницу</span></li>
+            <li><span class="time">17:00 — 18:00</span><span class="what">Обед</span></li>
+            <li><span class="time">18:00 — 18:30</span><span class="what">Презентация программы и брифинг</span></li>
+            <li><span class="time">18:30 — 20:00</span><span class="what">Творческая встреча с космонавтом</span></li>
+            <li><span class="time">20:00 — 22:00</span><span class="what">Ужин в компании с космонавтом</span></li>
+          </ul>
+
+          <div class="highlight">
+            <div class="lbl">Яркое впечатление дня</div>
+            <p>Живое общение с космонавтом: рассказ о пути в профессию, подготовке к полёту, работе на орбите.</p>
+          </div>
+        </div>
+        <div class="day-visual">
+          <img class="slot" id="day1-img" src="images/day1-img.jpg" alt="Космодром Байконур — прибытие" loading="lazy">
+          <div class="day-visual-meta">
+            <span>День 01 / Прибытие</span>
+            <span>5 ч в воздухе</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DAY 2 ===== -->
+  <section class="day-detail flip" id="day-2">
+    <div class="wrap">
+      <div class="day-detail-grid">
+        <div class="day-text">
+          <div class="day-meta">08.09.2026 · Вторник</div>
+          <div class="big-num"><span>02</span></div>
+          <h3>Космодром<br>изнутри</h3>
+          <p style="color:var(--ink-dim);max-width:46ch">Полный день на режимной территории: от Гагаринского старта до бункеров «Энергия — Буран». Обед — в легендарном кафе «Гагарин».</p>
+
+          <ul class="timeline">
+            <li><span class="time">07:00 — 08:45</span><span class="what">Завтрак в гостинице</span></li>
+            <li><span class="time">08:45 — 13:00</span><span class="what">Выезд и объекты космодрома<span class="sub">Площадка 31 · ракета «Союз 2.1а» с ТГК «Прогресс МС-35» · МИК для «Союзов» · мемориальный комплекс: музей, домики Королёва и Гагарина · ОК «Буран» · бункер «Энергии-Бурана», пл. 250А</span></span></li>
+            <li><span class="time">13:00 — 14:00</span><span class="what">Обед в кафе «Гагарин»</span></li>
+            <li><span class="time">14:00 — 18:30</span><span class="what">Продолжение осмотра<span class="sub">Гагаринский стартовый комплекс · МЗК с тренировочным макетом «Бурана» и настоящим кораблём · СДИ с ракетоносителем «Энергия — Буран» · УКСС РКН «Энергия», пл. 250 · ТУА «Энергии — Бурана», пл. 112</span></span></li>
+            <li><span class="time">18:30 — 19:00</span><span class="what">Возвращение в город</span></li>
+            <li><span class="time">19:00 — 21:00</span><span class="what">Ужин в кафе или ресторане города · отдых</span></li>
+          </ul>
+
+          <div class="highlight">
+            <div class="lbl">Яркое впечатление дня</div>
+            <p>Космическая история — не в архивных кадрах, а в реальной инфраструктуре: бетон стартовых столов, рельсы для транспортировки, цеха «Энергии — Бурана».</p>
+          </div>
+        </div>
+        <div class="day-visual wide">
+          <img class="slot" id="day2-img" src="images/day2-img.jpg" alt="Орбитальный корабль «Буран» — объекты космодрома" loading="lazy">
+          <div class="day-visual-meta">
+            <span>День 02 / Объекты</span>
+            <span>11 точек</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-strip">
+    <div class="wrap row">
+      <h3>Запуск ракеты — <em>момент,</em><br>ради которого мы здесь.</h3>
+      <a href="#signup" class="btn btn-primary">Поехать с нами <span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <!-- ===== DAY 3 ===== -->
+  <section class="day-detail" id="day-3">
+    <div class="wrap">
+      <div class="day-detail-grid">
+        <div class="day-text">
+          <div class="day-meta">09.09.2026 · Среда</div>
+          <div class="big-num"><span>03</span></div>
+          <h3>Пусковой<br>день</h3>
+          <p style="color:var(--ink-dim);max-width:46ch">Самый важный день программы. Тайминг каждой активности зависит от времени старта, которое назначает ГК «Роскосмос».</p>
+
+          <ul class="timeline">
+            <li><span class="time">01</span><span class="what">Завтрак в гостинице</span></li>
+            <li><span class="time">02</span><span class="what">Обзорная экскурсия по городу Байконур</span></li>
+            <li><span class="time">03</span><span class="what">Сувенирные магазины и местный рынок</span></li>
+            <li><span class="time">04</span><span class="what">Аллея космонавтов<span class="sub">место, где экипажи высаживают деревья перед полётом</span></span></li>
+            <li><span class="time">05</span><span class="what">Обед в кафе или ресторане города</span></li>
+            <li><span class="time">06</span><span class="what">Выезд на космодром, поездка на наблюдательный пункт</span></li>
+            <li><span class="time">07</span><span class="what">Наблюдение за стартом «Прогресс МС-35»</span></li>
+            <li><span class="time">08</span><span class="what">Трансфер в город и праздничный ужин</span></li>
+          </ul>
+
+          <div class="highlight">
+            <div class="lbl">Яркое впечатление дня</div>
+            <p>Пуск «Прогресс МС-35»: ожидание на наблюдательном пункте, обратный отсчёт, свет и звук старта — момент, ради которого мы здесь.</p>
+          </div>
+        </div>
+        <div class="day-visual">
+          <img class="slot" id="day3-img" src="images/day3-img.jpg" alt="Пуск ракеты — пусковой день программы" loading="lazy">
+          <div class="day-visual-meta">
+            <span>День 03 / Пуск</span>
+            <span>T-0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DAY 4 ===== -->
+  <section class="day-detail flip" id="day-4">
+    <div class="wrap">
+      <div class="day-detail-grid">
+        <div class="day-text">
+          <div class="day-meta">10.09.2026 · Четверг</div>
+          <div class="big-num"><span>04</span></div>
+          <h3>Возвращение<br>в Москву</h3>
+          <p style="color:var(--ink-dim);max-width:46ch">Утро без спешки, плавный выезд в аэропорт и прямой рейс домой. В Москву возвращаемся к 14:00 по МСК.</p>
+
+          <ul class="timeline">
+            <li><span class="time">08:00 — 09:00</span><span class="what">Завтрак в гостинице</span></li>
+            <li><span class="time">09:00 — 10:00</span><span class="what">Сбор вещей и выезд из гостиницы</span></li>
+            <li><span class="time">10:00 — 11:00</span><span class="what">Трансфер в аэропорт «Крайний»</span></li>
+            <li><span class="time">11:00 — 12:00</span><span class="what">Регистрация на рейс Байконур — Москва</span></li>
+            <li><span class="time">12:00</span><span class="what">Вылет в Москву</span></li>
+            <li><span class="time">14:00 МСК</span><span class="what">Прилёт в аэропорт Внуково</span></li>
+          </ul>
+        </div>
+        <div class="day-visual wide">
+          <img class="slot" id="day4-img" src="images/day4-img.jpg" alt="Степь у космодрома — возвращение домой" loading="lazy">
+          <div class="day-visual-meta">
+            <span>День 04 / Домой</span>
+            <span>5 ч в воздухе</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOTEL ===== -->
+  <section class="block" id="hotel">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Проживание</div>
+        <h2 class="section-title">Где будем<br>жить</h2>
+      </div>
+      <div class="hotel-grid">
+        <div class="hotel-image">
+          <img class="slot" id="hotel-img" src="images/hotel-img.jpg" alt="Гостиница «Спутник», город Байконур" loading="lazy">
+        <div class="hotel-gallery">
+          <img src="images/hotel-img-2.jpg" alt="Гостиница «Спутник» — фрагмент" loading="lazy">
+          <img src="images/hotel-img-3.jpg" alt="Гостиница «Спутник» — фрагмент" loading="lazy">
+          <img src="images/hotel-img-4.jpg" alt="Гостиница «Спутник» — фрагмент" loading="lazy">
+        </div>
+        </div>
+        <div class="hotel-info">
+          <div class="where">Гостиница · Город Байконур</div>
+          <h3>«Спутник»</h3>
+          <ul class="hotel-features">
+            <li>Одноместное или двухместное размещение по выбранной опции</li>
+            <li>Во всех номерах — двухместные кровати</li>
+            <li>Завтраки включены в стоимость</li>
+            <li>Удобная точка для всех выездов по программе</li>
+            <li>Команда организаторов на той же территории</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INCLUDED ===== -->
+  <section class="block" id="included">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Что входит в стоимость</div>
+        <h2 class="section-title">Включено</h2>
+      </div>
+      <div class="included">
+        <div class="inc-item">
+          <div class="inc-num">01</div>
+          <div class="inc-title">Оформление допусков на космодром от ГК «Роскосмос»</div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-num">02</div>
+          <div class="inc-title">Транспортное обслуживание по всей программе</div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-num">03</div>
+          <div class="inc-title">Экскурсионное сопровождение на объектах</div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-num">04</div>
+          <div class="inc-title">Команда организаторов и сопровождение 24/7</div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-num">05</div>
+          <div class="inc-title">Проживание в гостинице «Спутник»</div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-num">06</div>
+          <div class="inc-title">Питание по программе</div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-num">07</div>
+          <div class="inc-title">Творческая встреча с космонавтом</div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-num">08</div>
+          <div class="inc-title">Наблюдение за пуском ракеты «Прогресс МС-35»</div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-num">09</div>
+          <div class="inc-title">Посещение заявленных объектов и программа в городе Байконур</div>
+        </div>
+      </div>
+      <div class="not-included">
+        <div class="lbl">Не входит в стоимость</div>
+        <div class="items">
+          <b>Чартерный перелёт</b> Москва — Байконур — Москва · доступен как доп. опция &nbsp; · &nbsp; <b>Сувениры</b> &nbsp; · &nbsp; <b>Личные траты</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="block" id="price">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Стоимость путешествия</div>
+        <h2 class="section-title">Тур без<br>чартерного перелёта</h2>
+      </div>
+      <div class="pricing">
+        <div class="price-card">
+          <div class="tag">Опция 01 · Двухместный</div>
+          <div class="opt">Двухместное размещение в номере</div>
+          <div class="price">380 000<small>₽ / чел</small></div>
+          <ul>
+            <li>Все объекты программы и пуск «Прогресс МС-35»</li>
+            <li>Творческая встреча с космонавтом и допуски</li>
+            <li>Завтраки и питание по программе</li>
+            <li>Сопровождение организаторов 24/7</li>
+          </ul>
+          <a href="#signup" class="btn btn-ghost" data-preselect="double">Выбрать <span class="arr">→</span></a>
+        </div>
+        <div class="price-card featured">
+          <div class="tag">Опция 02 · Одноместный</div>
+          <div class="opt">Одноместное размещение в номере</div>
+          <div class="price">430 000<small>₽ / чел</small></div>
+          <ul>
+            <li>Всё то же, что в Опции 01</li>
+            <li>Отдельный номер для комфорта и тишины</li>
+            <li>Стандарт «Спутника» с двухместной кроватью</li>
+            <li>Та же программа — больше личного пространства</li>
+          </ul>
+          <a href="#signup" class="btn btn-primary" data-preselect="single">Выбрать <span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="price-extra">
+        <div class="left">
+          <div class="lbl">Дополнительная опция</div>
+          <div class="opt">Чартер Москва — Байконур — Москва</div>
+        </div>
+        <div class="amount">+ 150 000 ₽</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONDITIONS ===== -->
+  <section class="block" id="conditions">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Важно знать</div>
+        <h2 class="section-title">Условия</h2>
+      </div>
+      <div class="conditions">
+        <div class="cond">
+          <div class="n">01</div>
+          <p>Байконур — режимная территория. Посещение объектов возможно только при оформленных допусках и в сопровождении организаторов.</p>
+        </div>
+        <div class="cond">
+          <div class="n">02</div>
+          <p>Маршрут и тайминг могут корректироваться по требованиям служб безопасности, начальства космодрома, погодным условиям и утверждённому времени запуска.</p>
+        </div>
+        <div class="cond">
+          <div class="n">03</div>
+          <p>Дата и время пуска «Прогресс МС-35» могут быть изменены по решению ГК «Роскосмос».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SIGNUP FORM ===== -->
+  <section class="form-section" id="signup">
+    <div class="wrap">
+      <div class="form-wrap">
+        <div class="eyebrow" style="justify-content:center;display:flex">Регистрация · ПОЕХАЛИ!</div>
+        <h2 style="margin-top:20px">Оставьте контакт —<br><em>мы свяжемся в течение дня</em></h2>
+        <p class="sub">Мест немного. Команда Физтех-Союза напишет в Telegram, ответит на вопросы и забронирует место под вашу опцию.</p>
+
+        <form class="signup" id="signup-form" novalidate>
+          <div class="field" id="f-fio">
+            <label for="fio">ФИО<span class="req">*</span></label>
+            <input type="text" id="fio" name="fio" placeholder="Иванов Иван Иванович" autocomplete="name" required>
+            <div class="err">Укажите фамилию, имя и отчество</div>
+          </div>
+
+          <div class="field" id="f-tg">
+            <label for="telegram">Telegram-контакт<span class="req">*</span></label>
+            <input type="text" id="telegram" name="telegram" placeholder="@username или t.me/username" required>
+            <div class="err">Укажите ник или ссылку Telegram</div>
+          </div>
+
+          <div class="field">
+            <label>Опция размещения</label>
+            <div class="opt-row">
+              <label class="opt-card selected" data-opt="double">
+                <input type="radio" name="option" value="double" checked>
+                <span class="bullet"></span>
+                <span class="body">
+                  <span class="opt-title">Двухместный номер</span>
+                  <span class="opt-price">380 000 ₽ / чел</span>
+                </span>
+              </label>
+              <label class="opt-card" data-opt="single">
+                <input type="radio" name="option" value="single">
+                <span class="bullet"></span>
+                <span class="body">
+                  <span class="opt-title">Одноместный номер</span>
+                  <span class="opt-price">430 000 ₽ / чел</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Чартер Москва — Байконур — Москва</label>
+            <div class="opt-row">
+              <label class="opt-card selected" data-opt="charter-no">
+                <input type="radio" name="charter" value="no" checked>
+                <span class="bullet"></span>
+                <span class="body">
+                  <span class="opt-title">Без чартера</span>
+                  <span class="opt-price">Доберусь сам через Кызылорду</span>
+                </span>
+              </label>
+              <label class="opt-card" data-opt="charter-yes">
+                <input type="radio" name="charter" value="yes">
+                <span class="bullet"></span>
+                <span class="body">
+                  <span class="opt-title">С чартером</span>
+                  <span class="opt-price">+ 150 000 ₽</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="note">Комментарий (необязательно)</label>
+            <textarea id="note" name="note" placeholder="Сколько человек, особые пожелания, вопросы..."></textarea>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">Отправить заявку <span class="arr">→</span></button>
+            <div class="privacy">Нажимая «Отправить заявку», вы соглашаетесь с обработкой персональных данных. Менеджер свяжется с вами в Telegram в течение рабочего дня.</div>
+          </div>
+        </form>
+
+        <div class="form-success" id="form-success">
+          <h3>Заявка отправлена</h3>
+          <p>Полина свяжется с вами в Telegram в течение рабочего дня. Если срочно — пишите напрямую <a href="https://t.me/polinoooy" style="color:var(--flame)">@polinoooy</a>.</p>
+        </div>
+
+        <div class="manager">
+          <div class="manager-photo">ПК</div>
+          <div>
+            <div class="role">Менеджер мероприятий · Физтех-Союз</div>
+            <div class="name">Полина Карпец</div>
+          </div>
+          <div class="contacts">
+            <a href="tel:+79025191851">8 902 519 18 51</a>
+            <a href="https://t.me/polinoooy">@polinoooy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand">
+        <div class="display">БАЙКОНУР · 26</div>
+        <p>Физтех-путешествие к месту, где начинается космос. 7—10 сентября 2026. Пуск «Прогресс МС-35».</p>
+      </div>
+      <div>
+        <h4>Программа</h4>
+        <a href="#about">О поездке</a>
+        <a href="#days">Маршрут</a>
+        <a href="#hotel">Проживание</a>
+        <a href="#price">Стоимость</a>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <a href="https://t.me/polinoooy">@polinoooy</a>
+        <a href="tel:+79025191851">8 902 519 18 51</a>
+        <a href="#signup">Записаться</a>
+      </div>
+      <div>
+        <h4>Организатор</h4>
+        <a href="#">Физтех-Союз</a>
+        <a href="#">Команда выпускников МФТИ</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Физтех-Союз. Все права защищены.</span>
+      <span class="mono">T-119 · 7—10 СЕН 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const t = document.querySelector(id);
+        if (t) {
+          e.preventDefault();
+          window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
+          history.replaceState(null, '', id);
+        }
+      }
+    });
+  });
+
+  // Option cards
+  document.querySelectorAll('.opt-card').forEach(card => {
+    card.addEventListener('click', e => {
+      const input = card.querySelector('input');
+      if (!input) return;
+      const name = input.name;
+      document.querySelectorAll(`.opt-card input[name="${name}"]`).forEach(i => {
+        i.closest('.opt-card').classList.remove('selected');
+      });
+      input.checked = true;
+      card.classList.add('selected');
+    });
+  });
+
+  // Preselect option from pricing buttons
+  document.querySelectorAll('[data-preselect]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.preselect;
+      const input = document.querySelector(`.opt-card input[name="option"][value="${val}"]`);
+      if (input) {
+        input.checked = true;
+        document.querySelectorAll('.opt-card input[name="option"]').forEach(i => {
+          i.closest('.opt-card').classList.toggle('selected', i === input);
+        });
+      }
+    });
+  });
+
+  // Form validation + fake submit
+  const form = document.getElementById('signup-form');
+  const success = document.getElementById('form-success');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    const fio = form.fio.value.trim();
+    const tg = form.telegram.value.trim();
+
+    const fioField = document.getElementById('f-fio');
+    const tgField = document.getElementById('f-tg');
+    fioField.classList.toggle('invalid', fio.split(/\s+/).length < 2 || fio.length < 4);
+    if (fio.split(/\s+/).length < 2 || fio.length < 4) ok = false;
+
+    const tgRe = /^(@?[a-z0-9_]{4,32}|https?:\/\/t\.me\/[a-z0-9_]{4,32})$/i;
+    tgField.classList.toggle('invalid', !tgRe.test(tg));
+    if (!tgRe.test(tg)) ok = false;
+
+    if (!ok) return;
+
+    form.style.display = 'none';
+    success.classList.add('show');
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // Clear invalid state on input
+  ['fio', 'telegram'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      el.closest('.field').classList.remove('invalid');
+    });
+  });
+</script>
+
+</body>
+</html>
